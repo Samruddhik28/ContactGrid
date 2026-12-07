@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sidebar Fragment</title>
+</head>
+<body>
+
+    <!-- Added data-th-fragment="sidebar" so base.html can find and inject this component -->
+    <aside id="logo-sidebar" 
+           data-th-fragment="sidebar"
+           class="fixed top-0 left-0 z-40 w-64 h-screen pt-20 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700" 
+           aria-label="Sidebar">
+        
+        <div class="h-full px-3 pb-4 overflow-y-auto bg-white dark:bg-gray-800">
+            
+            <!-- Brand / Header -->
+            <div class="p-2 mb-4 flex items-center gap-3 border-b border-gray-200 dark:border-gray-700">
+                <i class="fa-solid fa-address-book text-blue-600 text-2xl"></i>
+                <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white text-gray-900">ContactGrid</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="space-y-2 font-medium">
+                <li>
+                    <a data-th-href="@{'/user/dashboard'}" 
+                       class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group transition-colors">
+                        <i class="fa-solid fa-chart-line text-lg text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white w-6 text-center"></i>
+                        <span class="ms-3">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a data-th-href="@{'/user/contacts/add'}" 
+                       class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group transition-colors">
+                        <i class="fa-solid fa-user-plus text-lg text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white w-6 text-center"></i>
+                        <span class="ms-3">Add Contact</span>
+                    </a>
+                </li>
+                <li>
+                    <a data-th-href="@{'/user/contacts'}" 
+                       class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group transition-colors">
+                        <i class="fa-solid fa-address-card text-lg text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white w-6 text-center"></i>
+                        <span class="ms-3">Contacts</span>
+                    </a>
+                </li>
+                <li>
+                    <a data-th-href="@{'/user/profile'}" 
+                       class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group transition-colors">
+                        <i class="fa-solid fa-user text-lg text-gray-500 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white w-6 text-center"></i>
+                        <span class="ms-3">Profile</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logout Link -->
+            <ul class="pt-4 mt-4 space-y-2 font-medium border-t border-gray-200 dark:border-gray-700">
+                <li>
+                    <a data-th-href="@{'/logout'}" 
+                       class="flex items-center p-2 text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-gray-700 group transition-colors">
+                        <i class="fa-solid fa-right-from-bracket text-lg text-red-500 w-6 text-center"></i>
+                        <span class="ms-3 font-semibold">Logout</span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </aside>
+
+</body>
+</html>

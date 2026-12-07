@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+  <div 
+    data-th-fragment="messageBox"
+    data-th-if="${session.message}"
+    data-th-object="${session.message}"
+    data-th-classappend="*{type != null and type.toString() == 'GREEN' ? 'text-green-800 bg-green-100 border-green-300 dark:bg-gray-800 dark:text-green-400 dark:border-green-800' : (type != null and type.toString() == 'RED' ? 'text-red-800 bg-red-100 border-red-300 dark:bg-gray-800 dark:text-red-400 dark:border-red-800' : 'text-blue-800 bg-blue-100 border-blue-300 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800')}"
+    class="flex items-start sm:items-center p-4 mb-4 text-sm rounded-lg border shadow-sm"
+    role="alert">
+    
+    <svg class="w-4 h-4 me-2 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+    </svg>
+    
+    <span class="font-medium" data-th-text="*{content}"></span>
+
+    <!-- Automatically clears session message after rendering -->
+    <th:block data-th-text="${@sessionHelper.removeMessage()}"></th:block>
+  </div>
+
+</body>
+</html>

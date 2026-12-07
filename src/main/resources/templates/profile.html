@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>User Profile - ContactGrid</title>
+</head>
+<body>
+
+    <!-- Main Container clearing fixed sidebar -->
+    <div id="content" class="sm:pl-64 pt-20 px-4 md:px-8 pb-10 w-full">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Profile Card Wrapper -->
+            <div class="bg-white border-t-8 border-blue-600 rounded-2xl shadow-sm p-6 sm:p-8 dark:bg-gray-800 dark:border-blue-500">
+                
+                <!-- Profile Header & Avatar -->
+                <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                    
+                    <!-- Avatar Image with Fallback Icon -->
+                    <div class="relative">
+                        <img data-th-if="${loggedInUser != null and loggedInUser.profilePic != null}" 
+                             data-th-src="${loggedInUser.profilePic}" 
+                             class="w-24 h-24 rounded-full object-cover shadow border-2 border-blue-500" 
+                             alt="User Profile Picture" />
+
+                        <div data-th-unless="${loggedInUser != null and loggedInUser.profilePic != null}" 
+                             class="w-24 h-24 rounded-full bg-blue-100 dark:bg-gray-700 flex items-center justify-center text-blue-600 dark:text-blue-400 text-4xl border-2 border-blue-500 shadow">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+
+                    <!-- User Name & Provider Badge -->
+                    <div class="text-center sm:text-left">
+                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white" data-th-text="${loggedInUser != null ? loggedInUser.name : 'User Name'}">
+                            User Name
+                        </h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400" data-th-text="${loggedInUser != null ? loggedInUser.email : 'user@example.com'}">
+                            user@example.com
+                        </p>
+                        
+                        <!-- Account Status Badge -->
+                        <div class="flex items-center justify-center sm:justify-start gap-2 mt-2">
+                            <span class="inline-flex items-center bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full dark:bg-green-900 dark:text-green-300">
+                                <span class="w-2 h-2 me-1 bg-green-500 rounded-full"></span> Active User
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6" data-th-if="${loggedInUser}">
+                    
+                    <!-- Email Card -->
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center space-x-3 text-gray-500 dark:text-gray-400 mb-1 text-sm font-semibold">
+                            <i class="fa-solid fa-envelope text-blue-500"></i>
+                            <span>Email Address</span>
+                        </div>
+                        <p class="text-gray-900 dark:text-white font-medium text-base truncate" data-th-text="${loggedInUser.email}">
+                            user@example.com
+                        </p>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center space-x-3 text-gray-500 dark:text-gray-400 mb-1 text-sm font-semibold">
+                            <i class="fa-solid fa-phone text-blue-500"></i>
+                            <span>Phone Number</span>
+                        </div>
+                        <p class="text-gray-900 dark:text-white font-medium text-base" data-th-text="${loggedInUser.phoneNumber != null and !#strings.isEmpty(loggedInUser.phoneNumber) ? loggedInUser.phoneNumber : 'Not Provided'}">
+                            +1 234 567 890
+                        </p>
+                    </div>
+
+                    <!-- About / Bio -->
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-700 md:col-span-2">
+                        <div class="flex items-center space-x-3 text-gray-500 dark:text-gray-400 mb-1 text-sm font-semibold">
+                            <i class="fa-solid fa-circle-info text-blue-500"></i>
+                            <span>About</span>
+                        </div>
+                        <p class="text-gray-900 dark:text-white font-normal text-sm leading-relaxed" data-th-text="${loggedInUser.about != null and !#strings.isEmpty(loggedInUser.about) ? loggedInUser.about : 'No about information specified.'}">
+                            User bio details will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Success Banner -->
+                <div class="p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl dark:bg-blue-900/30 dark:border-blue-800 dark:text-blue-300 flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                    <p class="text-sm font-medium">
+                        Your ContactGrid profile is authenticated and secure.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Fragment -->
+    <div id="script">
+        <script>
+            console.log("User profile page loaded successfully.");
+        </script>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>Update Contact - ContactGrid</title>
+</head>
+<body>
+
+    <div id="content" class="sm:pl-64 pt-20 px-4 md:px-8 pb-12">
+        <div class="max-w-3xl mx-auto">
+            
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 md:p-8 border border-gray-200 dark:border-gray-700">
+                
+                <div class="mb-6 flex items-center justify-between border-b border-gray-200 dark:border-gray-700 pb-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Update Contact</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                            Modify contact details, social links, or profile photo
+                        </p>
+                    </div>
+                    <a data-th-href="@{'/user/contacts'}" class="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                        &larr; Back to Contacts
+                    </a>
+                </div>
+
+                <form data-th-action="@{'/user/contacts/update/' + ${contactId}}" 
+                      data-th-object="${contactForm}" 
+                      method="post" 
+                      enctype="multipart/form-data" 
+                      class="space-y-5">
+
+                    <!-- Contact Name -->
+                    <div>
+                        <label for="name" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Contact Name *</label>
+                        <input type="text" id="name" data-th-field="*{name}" required
+                               class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                               placeholder="Enter full name" />
+                        <p data-th-if="${#fields.hasErrors('name')}" data-th-errors="*{name}" class="text-red-500 text-xs mt-1"></p>
+                    </div>
+
+                    <!-- Contact Email & Phone -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="email" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Contact Email *</label>
+                            <input type="email" id="email" data-th-field="*{email}" required
+                                   class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                   placeholder="contact@example.com" />
+                            <p data-th-if="${#fields.hasErrors('email')}" data-th-errors="*{email}" class="text-red-500 text-xs mt-1"></p>
+                        </div>
+
+                        <div>
+                            <label for="phoneNumber" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Contact Phone *</label>
+                            <input type="text" id="phoneNumber" data-th-field="*{phoneNumber}" required
+                                   class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                   placeholder="+91 9876543210" />
+                            <p data-th-if="${#fields.hasErrors('phoneNumber')}" data-th-errors="*{phoneNumber}" class="text-red-500 text-xs mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Address -->
+                    <div>
+                        <label for="address" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Contact Address</label>
+                        <textarea id="address" rows="2" data-th-field="*{address}"
+                                  class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                  placeholder="City, State, or Street Address"></textarea>
+                    </div>
+
+                    <!-- Notes / Description -->
+                    <div>
+                        <label for="description" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Notes / Description</label>
+                        <textarea id="description" rows="3" data-th-field="*{description}"
+                                  class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                  placeholder="Role, company, or personal notes..."></textarea>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="websiteLink" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">Website</label>
+                            <input type="url" id="websiteLink" data-th-field="*{websiteLink}"
+                                   class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                   placeholder="https://website.com" />
+                        </div>
+                        <div>
+                            <label for="linkedInLink" class="block mb-1.5 text-sm font-medium text-gray-900 dark:text-white">LinkedIn</label>
+                            <input type="url" id="linkedInLink" data-th-field="*{linkedInLink}"
+                                   class="w-full p-2.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+                                   placeholder="https://linkedin.com/in/username" />
+                        </div>
+                    </div>
+
+                    <!-- Current Photo Preview & Upload New Photo -->
+                    <div class="space-y-2">
+                        <label for="contactImage" class="block text-sm font-medium text-gray-900 dark:text-white">Contact Photo</label>
+                        <div class="flex items-center gap-4">
+                            <img id="image_preview" 
+                                 data-th-src="${existingPicture != null and !#strings.isEmpty(existingPicture) ? existingPicture : '/images/telephone.png'}" 
+                                 class="w-16 h-16 rounded-full object-cover border border-gray-300 dark:border-gray-600 shadow-sm" 
+                                 alt="Current Contact Photo" />
+                            <input type="file" id="contactImage" data-th-field="*{contactImage}" accept="image/*"
+                                   class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+                        </div>
+                    </div>
+
+                    <!-- Favorite Checkbox -->
+                    <div class="flex items-center">
+                        <input id="favorite" type="checkbox" data-th-field="*{favorite}"
+                               class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600" />
+                        <label for="favorite" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Mark as favorite contact</label>
+                    </div>
+
+                    <!-- Submit & Cancel Buttons -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <button type="submit" class="px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition">
+                            Update Contact
+                        </button>
+                        <a data-th-href="@{'/user/contacts'}" class="px-5 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 rounded-lg transition">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="script">
+        <script>
+            // Live preview when choosing a new image file
+            const imageInput = document.getElementById('contactImage');
+            const imagePreview = document.getElementById('image_preview');
+            if (imageInput && imagePreview) {
+                imageInput.addEventListener('change', function(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        imagePreview.src = URL.createObjectURL(file);
+                    }
+                });
+            }
+        </script>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>Dashboard - ContactGrid</title>
+</head>
+<body>
+
+    <div id="content" class="sm:pl-64 pt-20 px-4 md:px-8 pb-10">
+        <div class="max-w-5xl mx-auto py-6 space-y-6">
+            
+            <!-- Welcome Header Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 border-t-8 border-blue-600 dark:border-blue-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-1">
+                        Welcome back, <span class="text-blue-600 dark:text-blue-400" data-th-text="${loggedInUser != null ? loggedInUser.name : 'User'}">User</span>!
+                    </h1>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm">
+                        Organize your network, manage favorite contacts, and export your cloud directory anytime.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a data-th-href="@{'/user/contacts/add'}" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Add Contact
+                    </a>
+                    <a data-th-href="@{'/user/contacts'}" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-sm font-medium rounded-lg transition">
+                        View All
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Total Contacts -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Contacts</p>
+                        <h3 class="text-3xl font-bold text-gray-900 dark:text-white mt-1" 
+                            data-th-text="${totalContacts != null ? totalContacts : 0}">0</h3>
+                    </div>
+                    <div class="p-3 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 rounded-full">
+                        <i class="fa-solid fa-address-book text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Favorite Contacts -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Favorite Contacts</p>
+                        <h3 class="text-3xl font-bold text-gray-900 dark:text-white mt-1" 
+                            data-th-text="${favoriteContacts != null ? favoriteContacts : 0}">0</h3>
+                    </div>
+                    <div class="p-3 bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 rounded-full">
+                        <i class="fa-solid fa-star text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Security & Cloud Status -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Cloud Sync</p>
+                        <h3 class="text-lg font-bold text-green-600 dark:text-green-400 mt-1">Active &amp; Secured</h3>
+                    </div>
+                    <div class="p-3 bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-300 rounded-full">
+                        <i class="fa-solid fa-shield-check text-2xl"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick Actions Panel -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a data-th-href="@{'/user/contacts/add'}" class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition flex items-center gap-3">
+                        <i class="fa-solid fa-user-plus text-blue-600 dark:text-blue-400 text-lg"></i>
+                        <span class="font-medium text-gray-800 dark:text-gray-200 text-sm">Create New Contact</span>
+                    </a>
+                    <a data-th-href="@{'/user/contacts/export'}" class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-emerald-500 dark:hover:border-emerald-400 transition flex items-center gap-3">
+                        <i class="fa-solid fa-file-csv text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        <span class="font-medium text-gray-800 dark:text-gray-200 text-sm">Export Contacts (CSV)</span>
+                    </a>
+                    <a data-th-href="@{'/user/profile'}" class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-indigo-500 dark:hover:border-indigo-400 transition flex items-center gap-3">
+                        <i class="fa-solid fa-id-card text-indigo-600 dark:text-indigo-400 text-lg"></i>
+                        <span class="font-medium text-gray-800 dark:text-gray-200 text-sm">View Account Profile</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="script">
+        <script>
+            console.log("User dashboard loaded successfully");
+        </script>
+    </div>
+
+</body>
+</html>

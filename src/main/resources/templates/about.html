@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>About - ContactGrid</title>
+</head>
+<body>
+    <div id="content" class="pt-20">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 border border-gray-200 dark:border-gray-700">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                    Welcome to About Page
+                </h1>
+                <p class="text-lg text-blue-600 dark:text-blue-400 font-semibold mb-4">
+                    Smart Contact Manager (ContactGrid)
+                </p>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                    ContactGrid is an all-in-one cloud contact management platform designed to organize, manage, and back up your personal and professional contacts securely.
+                </p>
+                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                    <p class="text-sm text-gray-700 dark:text-gray-200">
+                        Logged-in Status: <span class="font-bold" th:text="${islogin ? 'Active' : 'Guest'}">Guest</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="script">
+        <script>
+            console.log("About page loaded");
+        </script>
+    </div>
+</body>
+</html>

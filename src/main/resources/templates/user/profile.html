@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>Profile - ContactGrid</title>
+</head>
+<body>
+
+    <div id="content" class="sm:pl-64 pt-20 px-4 pb-10">
+        <div class="max-w-3xl mx-auto py-6">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+                
+                <!-- Top Banner -->
+                <div class="h-28 bg-gradient-to-r from-blue-600 to-indigo-700"></div>
+
+                <div class="px-8 pb-8">
+                    <!-- Avatar & Verification Badge -->
+                    <div class="relative flex flex-col sm:flex-row sm:items-end justify-between -mt-12 mb-6 gap-4">
+                        <div class="flex items-end gap-4">
+                            <img class="w-24 h-24 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-md bg-white"
+                                 data-th-src="@{'/images/telephone.png'}"
+                                 alt="Profile Picture" />
+                            <div class="pb-1">
+                                <h1 class="text-2xl font-bold text-gray-900 dark:text-white" 
+                                    data-th-text="${loggedInUser != null ? loggedInUser.name : 'User'}">User Name</h1>
+                                <p class="text-sm text-gray-500 dark:text-gray-400" 
+                                   data-th-text="${loggedInUser != null ? loggedInUser.email : 'user@example.com'}">user@example.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Active Account
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- User Details Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Full Name</span>
+                            <p class="mt-1 font-medium text-gray-900 dark:text-white" 
+                               data-th-text="${loggedInUser != null ? loggedInUser.name : 'User'}">User Name</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Email Address</span>
+                            <p class="mt-1 font-medium text-gray-900 dark:text-white" 
+                               data-th-text="${loggedInUser != null ? loggedInUser.email : 'user@example.com'}">user@example.com</p>
+                        </div>
+
+                        <div class="md:col-span-2 p-4 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Workspace Summary</span>
+                            <p class="mt-1 text-gray-700 dark:text-gray-300">
+                                Managing personal and professional contacts securely on ContactGrid Cloud.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="mt-6 flex justify-end gap-3">
+                        <a data-th-href="@{'/user/dashboard'}" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 rounded-lg transition">
+                            Back to Dashboard
+                        </a>
+                        <a data-th-href="@{'/user/contacts'}" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition">
+                            Manage Contacts
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="script"></div>
+</body>
+</html>

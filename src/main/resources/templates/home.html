@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>ContactGrid - Cloud Contact Manager</title>
+</head>
+<body>
+
+    <div id="content" class="pt-24 pb-16 px-4" th:classappend="${loggedInUser != null} ? 'sm:pl-64' : ''">
+        <div class="max-w-5xl mx-auto text-center py-12">
+            
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-xs font-semibold tracking-wider text-blue-700 uppercase bg-blue-100 rounded-full dark:bg-blue-900/50 dark:text-blue-300">
+                <i class="fa-solid fa-cloud"></i> Cloud-Synced &amp; OAuth2 Secured
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6">
+                Organize Your Network Smarter with <span class="text-blue-600 dark:text-blue-400">ContactGrid</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
+                Keep all your personal and professional contacts backed up in one secure cloud workspace. Access phone numbers, LinkedIn profiles, notes, and direct email actions from any browser.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-14">
+                <a sec:authorize="!isAuthenticated()" th:href="@{/signup}" 
+                   class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md transition">
+                    Create Free Account <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a sec:authorize="!isAuthenticated()" th:href="@{/login}" 
+                   class="px-7 py-3.5 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-semibold transition">
+                    Sign In
+                </a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/user/dashboard}" 
+                   class="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md transition">
+                    Open My Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    <i class="fa-solid fa-lock text-2xl text-blue-600 mb-3"></i>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">Spring Security &amp; OAuth2</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Log in via encrypted credentials, Google, or GitHub with strict per-user data isolation.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    <i class="fa-solid fa-magnifying-glass text-2xl text-emerald-600 mb-3"></i>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">Instant Search &amp; Favorites</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Pin important contacts and filter your entire address book by name, email, or phone in seconds.</p>
+                </div>
+                <div class="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    <i class="fa-solid fa-paper-plane text-2xl text-amber-600 mb-3"></i>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">One-Click Outreach</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Jump straight to LinkedIn profiles, websites, or direct email messaging from every contact card.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="script"></div>
+</body>
+</html>

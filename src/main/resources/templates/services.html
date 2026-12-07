@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>Services - ContactGrid</title>
+</head>
+<body>
+    <div id="content" class="pt-20">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 border border-gray-200 dark:border-gray-700">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                    Welcome to Services Page
+                </h1>
+                <h2 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-4">
+                    Services offered by ContactGrid
+                </h2>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas dolore assumenda rerum harum mollitia incidunt nesciunt dignissimos esse dicta reprehenderit quam, quisquam aspernatur enim consequatur me.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="script">
+        <script>
+            console.log("Services page script loaded");
+        </script>
+    </div>
+</body>
+</html>

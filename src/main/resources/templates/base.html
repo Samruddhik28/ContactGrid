@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="parent(content, title, script)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-th-replace="${title}">ContactGrid - Smart Contact Manager</title>
+
+    <!-- Prevent Dark Mode Flash on Page Load -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <!-- Tailwind CSS output -->
+    <link data-th-href="@{'/css/output.css'}" rel="stylesheet" />
+    <!-- Flowbite CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+
+    <!-- LOGGED-IN USER HEADER & SIDEBAR -->
+    <div sec:authorize="isAuthenticated()">
+        <div data-th-replace="~{user/user_navbar :: user_navbar}"></div>
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+    <!-- GUEST PUBLIC NAVBAR -->
+    <div sec:authorize="!isAuthenticated()">
+        <div data-th-replace="~{navbar :: navbar}"></div>
+    </div>
+
+    <!-- Dynamic Content Injection Area -->
+    <div class="min-h-screen">
+        <section data-th-replace="${content}"></section>
+    </div>
+
+    <!-- Flowbite JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Global Theme Switcher Script -->
+    <script data-th-src="@{'/js/script.js'}"></script>
+
+    <!-- Dynamic Page Scripts -->
+    <div data-th-replace="${script}"></div>
+
+</body>
+</html>
