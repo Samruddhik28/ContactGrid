@@ -3,24 +3,20 @@
 A full-stack Smart Contact Manager web application built with **Spring Boot 3** and **Java 17** that lets users securely store, organize, search, and manage personal and professional contacts in the cloud.
 
 ## Live Demo
-**[Launch ContactGrid Live](https://contactgrid.onrender.com)** *(Update with your exact Render URL if different)*
+**[Launch ContactGrid Live](https://contactgrid.onrender.com)** 
 
 ## Screenshots
 
 ### 1. Landing Page & Dark Mode Support
-<!-- DRAG & DROP LANDING PAGE SCREENSHOT HERE -->
 <img width="1327" height="785" alt="Screenshot 2026-12-08 125254" src="https://github.com/user-attachments/assets/031f28e0-ea9e-49d2-b4ee-802a964749dd" />
 
 ### 2. Multi-Provider OAuth2 & Credentials Login
-<!-- DRAG & DROP LOGIN PAGE SCREENSHOT HERE -->
 <img width="1546" height="880" alt="Screenshot 2026-12-08 125754" src="https://github.com/user-attachments/assets/e98cb288-05e2-48bd-8655-3254a0046d55" />
 
 ### 3. User Registration
-<!-- DRAG & DROP SIGNUP PAGE SCREENSHOT HERE -->
 <img width="1582" height="912" alt="Screenshot 2026-12-08 125704" src="https://github.com/user-attachments/assets/c4eb0add-837f-4956-9cec-2f9e10cba46c" />
 
 ### 4. Cloud Contacts Directory & Cloudinary Avatars
-<!-- DRAG & DROP ALL YOUR CONTACTS SCREENSHOT HERE -->
 <img width="1917" height="1016" alt="Screenshot 2026-12-07 232739" src="https://github.com/user-attachments/assets/f67251e8-1f14-4a5e-9f5b-a419ebd9ee04" />
 
 ## Tech Stack
